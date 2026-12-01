@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AnimatedStats } from "@/components/AnimatedStats";
+import { PerformanceDashboard } from "@/components/PerformanceDashboard";
+import { SoundExperience } from "@/components/SoundExperience";
 
 export default function PerformancePage() {
     return (
@@ -17,6 +19,9 @@ export default function PerformancePage() {
 
             {/* Reuse the AnimatedStats component for the Performance page */}
             <AnimatedStats />
+
+            <PerformanceDashboard />
+            <SoundExperience />
 
             <Footer />
         </main>

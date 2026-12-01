@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { DesignShowcase } from "@/components/DesignShowcase";
 
 export default function DesignPage() {
     return (
@@ -15,13 +16,14 @@ export default function DesignPage() {
                 </h1>
                 <div className="grid md:grid-cols-2 gap-16">
                     <p className="text-white/60 font-rajdhani text-xl leading-relaxed font-light">
-                        The Pagani Zonda R represents the ultimate expression of Horacio Pagani's vision: an uncompromised track machine where aesthetics and advanced aerodynamics are intrinsically linked.
+                        The Pagani Zonda R represents the ultimate expression of Horacio Pagani&apos;s vision: an uncompromised track machine where aesthetics and advanced aerodynamics are intrinsically linked.
                     </p>
                     <div className="h-64 bg-carbon-gray border border-white/10 flex items-center justify-center bg-carbon shadow-2xl">
                         <span className="font-orbitron text-white/30 tracking-[0.3em] uppercase">Carbon-Titanium Core</span>
                     </div>
                 </div>
             </div>
+            <DesignShowcase />
             <Footer />
         </main>
     );

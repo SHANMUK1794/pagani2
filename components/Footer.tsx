@@ -32,10 +32,10 @@ export const Footer = () => {
                     <div className="flex flex-col">
                         <h5 className="text-white uppercase tracking-[0.2em] font-bold mb-6">About Pagani</h5>
                         <div className="flex flex-col gap-4 text-white/50">
-                            <Link href="#" className="hover:text-pagani-gold transition-colors interactive">History</Link>
-                            <Link href="#" className="hover:text-pagani-gold transition-colors interactive">Philosophy</Link>
-                            <Link href="#" className="hover:text-pagani-gold transition-colors interactive">Horacio Pagani</Link>
-                            <Link href="#" className="hover:text-pagani-gold transition-colors interactive">Careers</Link>
+                            <Link href="/about" className="hover:text-pagani-gold transition-colors interactive">History</Link>
+                            <Link href="/about#philosophy" className="hover:text-pagani-gold transition-colors interactive">Philosophy</Link>
+                            <Link href="/technology" className="hover:text-pagani-gold transition-colors interactive">Technology</Link>
+                            <Link href="/contact" className="hover:text-pagani-gold transition-colors interactive">Book a Test Drive</Link>
                         </div>
                     </div>
 
@@ -43,6 +43,7 @@ export const Footer = () => {
                     <div className="flex flex-col">
                         <h5 className="text-white uppercase tracking-[0.2em] font-bold mb-6">Explore</h5>
                         <div className="flex flex-col gap-4 text-white/50">
+                            <Link href="/models" className="hover:text-pagani-gold transition-colors interactive">Models</Link>
                             <Link href="/design" className="hover:text-pagani-gold transition-colors interactive">Design</Link>
                             <Link href="/performance" className="hover:text-pagani-gold transition-colors interactive">Performance</Link>
                             <Link href="/gallery" className="hover:text-pagani-gold transition-colors interactive">Gallery</Link>
@@ -55,8 +56,8 @@ export const Footer = () => {
                         <h5 className="text-white uppercase tracking-[0.2em] font-bold mb-6">Boutique</h5>
                         <div className="flex flex-col gap-4 text-white/50">
                             <Link href="/shop" className="hover:text-pagani-gold transition-colors interactive">Merchandise & Apparel</Link>
-                            <Link href="/shop" className="hover:text-pagani-gold transition-colors interactive">Scale Models</Link>
-                            <Link href="/shop" className="hover:text-pagani-gold transition-colors interactive">Accessories</Link>
+                            <Link href="/specs" className="hover:text-pagani-gold transition-colors interactive">Technical Specs</Link>
+                            <Link href="/cart" className="hover:text-pagani-gold transition-colors interactive">Your Selection</Link>
                         </div>
                     </div>
                 </div>
@@ -65,9 +66,9 @@ export const Footer = () => {
                 <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between text-white/40 font-rajdhani tracking-widest text-xs uppercase gap-6">
                     <span>© {new Date().getFullYear()} Pagani Automobili. All rights reserved.</span>
                     <div className="flex gap-8">
-                        <Link href="#" className="hover:text-pagani-gold transition-colors interactive">Privacy Policy</Link>
-                        <Link href="#" className="hover:text-pagani-gold transition-colors interactive">Terms of Service</Link>
-                        <Link href="#" className="hover:text-pagani-gold transition-colors interactive">Cookie Policy</Link>
+                        <Link href="/about" className="hover:text-pagani-gold transition-colors interactive">Heritage</Link>
+                        <Link href="/technology" className="hover:text-pagani-gold transition-colors interactive">Safety & Telemetry</Link>
+                        <Link href="/contact" className="hover:text-pagani-gold transition-colors interactive">Concierge</Link>
                     </div>
                 </div>
             </div>

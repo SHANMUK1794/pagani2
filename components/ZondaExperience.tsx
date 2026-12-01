@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { MotionValue, motion, useTransform } from "framer-motion";
 import { carData } from "@/data/carData";
 
@@ -34,9 +35,12 @@ export const ZondaExperience: React.FC<ZondaExperienceProps> = ({ scrollYProgres
                 <p className="text-2xl md:text-3xl text-pagani-gold mb-8 font-light tracking-[0.3em] drop-shadow-md">
                     {carData.hero.price}
                 </p>
-                <button className="border border-white/30 backdrop-blur-md px-10 py-4 text-sm hover:border-pagani-gold hover:text-pagani-gold hover:bg-white/5 transition-all duration-300 pointer-events-auto shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                <Link
+                    href="/contact"
+                    className="border border-white/30 backdrop-blur-md px-10 py-4 text-sm hover:border-pagani-gold hover:text-pagani-gold hover:bg-white/5 transition-all duration-300 pointer-events-auto shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]"
+                >
                     {carData.hero.cta}
-                </button>
+                </Link>
             </motion.div>
 
             {/* 2. Design */}

@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { CinematicReel } from "@/components/CinematicReel";
 
 // We'll reuse the sequence frames for the gallery to ensure we have assets
 const GALLERY_IMAGES = [
@@ -14,21 +15,46 @@ const GALLERY_IMAGES = [
     { id: 6, src: "/images/zonda-sequence/210.jpg", category: "Exterior" },
 ];
 
+const GALLERY_FILTERS = ["All", "Exterior", "Track", "Details"] as const;
+
 export default function GalleryPage() {
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const [activeFilter, setActiveFilter] = useState<(typeof GALLERY_FILTERS)[number]>("All");
+
+    const visibleImages =
+        activeFilter === "All"
+            ? GALLERY_IMAGES
+            : GALLERY_IMAGES.filter((img) => img.category === activeFilter);
 
     return (
         <main className="bg-pagani-black min-h-screen pt-32">
             <Navbar />
 
             <div className="max-w-screen-2xl mx-auto px-6 py-20">
-                <h1 className="font-orbitron text-5xl md:text-7xl uppercase text-white tracking-[0.1em] mb-16 text-center">
+                <h1 className="font-orbitron text-5xl md:text-7xl uppercase text-white tracking-[0.1em] mb-10 text-center">
                     Cinematic Gallery
                 </h1>
 
+                <div className="flex flex-wrap justify-center gap-3 mb-14 font-rajdhani">
+                    {GALLERY_FILTERS.map((cat) => (
+                        <button
+                            key={cat}
+                            type="button"
+                            onClick={() => setActiveFilter(cat)}
+                            className={`px-6 py-2.5 text-xs uppercase tracking-[0.22em] font-bold border transition-colors ${
+                                activeFilter === cat
+                                    ? "bg-pagani-gold text-pagani-black border-pagani-gold"
+                                    : "border-white/15 text-white/65 hover:border-pagani-gold/60 hover:text-white"
+                            }`}
+                        >
+                            {cat}
+                        </button>
+                    ))}
+                </div>
+
                 {/* CSS Masonry Grid */}
                 <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
-                    {GALLERY_IMAGES.map((img, i) => (
+                    {visibleImages.map((img, i) => (
                         <motion.div
                             key={img.id}
                             initial={{ opacity: 0, y: 20 }}
@@ -84,6 +110,8 @@ export default function GalleryPage() {
                     </motion.div>
                 )}
             </AnimatePresence>
+
+            <CinematicReel />
 
             <Footer />
         </main>
